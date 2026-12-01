@@ -17,6 +17,7 @@ provider:
 
     DYNAMODB_TABLE_GUIAS_REMISION: ${self:provider.environment.STAGE}_${self:provider.environment.DYNAMODB_TABLE_PREFIX_CAJA}_guias_remision
     DYNAMODB_TABLE_LIQUIDACIONES_COMPRA: ${self:provider.environment.STAGE}_${self:provider.environment.DYNAMODB_TABLE_PREFIX_CAJA}_liquidaciones_compra
+    DYNAMODB_TABLE_CONTRIBUYENTES: ${self:provider.environment.STAGE}_${self:provider.environment.DYNAMODB_TABLE_PREFIX_CAJA}_contribuyentes
     DYNAMODB_TABLE_PUNTOS_EMISION: ${self:provider.environment.STAGE}_${self:provider.environment.DYNAMODB_TABLE_PREFIX_CAJA}_puntos_emision
     DYNAMODB_TABLE_SECUENCIALES: ${self:provider.environment.STAGE}_${self:provider.environment.DYNAMODB_TABLE_PREFIX_CAJA}_secuenciales
 
@@ -126,6 +127,11 @@ resources:
                     - dynamodb:GetItem
                   Resource:
                     - "arn:aws:dynamodb:${aws:region}:${aws:accountId}:table/${self:provider.environment.DYNAMODB_TABLE_ROLES}"
+                - Effect: Allow
+                  Action:
+                    - dynamodb:GetItem
+                  Resource:
+                    - "arn:aws:dynamodb:${aws:region}:${aws:accountId}:table/${self:provider.environment.DYNAMODB_TABLE_CONTRIBUYENTES}"
                 - Effect: Allow
                   Action:
                     - dynamodb:GetItem
@@ -438,6 +444,11 @@ resources:
                     - dynamodb:GetItem
                   Resource:
                     - "arn:aws:dynamodb:${aws:region}:${aws:accountId}:table/${self:provider.environment.DYNAMODB_TABLE_ROLES}"
+                - Effect: Allow
+                  Action:
+                    - dynamodb:GetItem
+                  Resource:
+                    - "arn:aws:dynamodb:${aws:region}:${aws:accountId}:table/${self:provider.environment.DYNAMODB_TABLE_CONTRIBUYENTES}"
                 - Effect: Allow
                   Action:
                     - dynamodb:GetItem

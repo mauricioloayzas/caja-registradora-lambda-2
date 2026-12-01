@@ -15,7 +15,7 @@
     "aws/aws-sdk-php": "^3.200",
     "ramsey/uuid": "^4.9",
     "vlucas/phpdotenv": "^5.6",
-    "mauricioloayzas/bob-construye": "^1.84",
+    "mauricioloayzas/bob-construye": "^1.109",
     "guzzlehttp/guzzle": "^7.10"
   },
   "autoload": {

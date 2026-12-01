@@ -3,6 +3,7 @@
 require_once file_exists('/opt/vendor/autoload.php') ? '/opt/vendor/autoload.php' : __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../../package/autoload.php';
 
+use App\Common\Repositories\ContribuyenteRepository;
 use App\Common\Repositories\GuiaRemisionRepository;
 use App\Common\Repositories\ProfileRepository;
 use App\Common\Repositories\PuntoEmisionRepository;
@@ -56,6 +57,14 @@ return function (array $event) {
     }
 
     $body['info_tributaria']['ruc'] = $profile->tax_id;
+
+    // La razón social legal ante el SRI vive en el contribuyente, no en el nombre interno
+    // del perfil — nunca se confía en lo que mande el frontend (ver bug real: el perfil
+    // "origin" de la plataforma salía con razonSocial "origin" en el RIDE).
+    $razonSocial = (new ContribuyenteRepository())->get($profileId)?->razon_social;
+    if (!empty($razonSocial)) {
+        $body['info_tributaria']['razonSocial'] = $razonSocial;
+    }
 
     $estab  = $body['info_tributaria']['estab']  ?? null;
     $ptoEmi = $body['info_tributaria']['ptoEmi'] ?? null;

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1a25a7dc8ad8ee5dacdf8448973026ba",
+    "content-hash": "5b1e406e814760d489f1dfba4ab90001",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -805,16 +805,16 @@
         },
         {
             "name": "mauricioloayzas/bob-construye",
-            "version": "v1.86",
+            "version": "v1.109",
             "source": {
                 "type": "git",
                 "url": "git@github.com:mauricioloayzas/bob-construye.git",
-                "reference": "3e8083764cda1747c332175626bcb7e7f140c673"
+                "reference": "0a1e09c1e615e2458dabba083e36f4bbdded3848"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mauricioloayzas/bob-construye/zipball/3e8083764cda1747c332175626bcb7e7f140c673",
-                "reference": "3e8083764cda1747c332175626bcb7e7f140c673",
+                "url": "https://api.github.com/repos/mauricioloayzas/bob-construye/zipball/0a1e09c1e615e2458dabba083e36f4bbdded3848",
+                "reference": "0a1e09c1e615e2458dabba083e36f4bbdded3848",
                 "shasum": ""
             },
             "require": {
@@ -842,10 +842,10 @@
             ],
             "description": "Una librería base para gestionar el ambiente AWS de proyectos en mauloasan",
             "support": {
-                "source": "https://github.com/mauricioloayzas/bob-construye/tree/v1.86",
+                "source": "https://github.com/mauricioloayzas/bob-construye/tree/v1.109",
                 "issues": "https://github.com/mauricioloayzas/bob-construye/issues"
             },
-            "time": "2026-09-12T15:46:13+00:00"
+            "time": "2026-12-01T19:05:54+00:00"
         },
         {
             "name": "mtdowling/jmespath.php",
